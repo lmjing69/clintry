@@ -2,20 +2,12 @@ import { Router, type Request, type Response } from 'express';
 import { z } from 'zod';
 import { JoinWaitlistSchema } from '@clintry/shared';
 import { authenticate } from '../auth/auth.middleware.js';
-import { ValidationError, UnprocessableError } from '../../core/errors.js';
+import { UnprocessableError } from '../../core/errors.js';
+import { parseBody } from '../../http/validate.js';
 import * as waitlistService from './waitlist.service.js';
 
 export const waitlistRouter = Router();
 
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i: z.ZodIssue) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 function param(req: Request, name: string): string {
   return String(req.params[name]);

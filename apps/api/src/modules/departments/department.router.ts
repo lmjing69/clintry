@@ -3,20 +3,11 @@ import { z } from 'zod';
 import { CreateDepartmentSchema, UpdateDepartmentSchema, PaginationSchema } from '@clintry/shared';
 import { authenticate, requireRole } from '../auth/auth.middleware.js';
 import { assert } from '../../core/policy.js';
+import { parseBody } from '../../http/validate.js';
 import * as departmentService from './department.service.js';
-import { ValidationError } from '../../core/errors.js';
 
 export const departmentRouter = Router();
 
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 /** GET /api/departments — list all active departments (public) */
 departmentRouter.get('/', async (req: Request, res: Response) => {

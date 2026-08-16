@@ -6,33 +6,14 @@ import {
   DoctorSearchSchema,
 } from '@clintry/shared';
 import { authenticate, requireRole } from '../auth/auth.middleware.js';
-import { ValidationError } from '../../core/errors.js';
+import { parseBody, parseQuery } from '../../http/validate.js';
+
 import * as doctorService from './doctor.service.js';
 import { computeSlots } from '../availability/slots.service.js';
 import { zDate } from '@clintry/shared';
 import { config } from '../../core/config.js';
 
 export const doctorRouter = Router();
-
-function parseQuery<T extends z.ZodTypeAny>(schema: T, query: unknown): z.infer<T> {
-  const result = schema.safeParse(query);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
-
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 /** GET /api/doctors — public search */
 doctorRouter.get('/', async (req: Request, res: Response) => {

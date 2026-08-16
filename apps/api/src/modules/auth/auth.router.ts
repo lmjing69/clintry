@@ -11,7 +11,7 @@ import {
 } from '@clintry/shared';
 import { authenticate } from './auth.middleware.js';
 import * as authService from './auth.service.js';
-import { ValidationError } from '../../core/errors.js';
+import { parseBody } from '../../http/validate.js';
 import { config } from '../../core/config.js';
 
 export const authRouter = Router();
@@ -43,15 +43,6 @@ function clearRefreshCookie(res: Response): void {
   });
 }
 
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 // ---------------------------------------------------------------------------
 // Rate limiting — applied to auth endpoints only

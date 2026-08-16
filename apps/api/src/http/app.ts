@@ -23,8 +23,10 @@ import { notificationRouter } from '../modules/notifications/notification.router
 import { waitlistRouter } from '../modules/waitlist/waitlist.router.js';
 import { adminRouter } from '../modules/admin/admin.router.js';
 import { aiRouter } from '../modules/ai/ai.router.js';
+import { openapiRouter } from './openapi.js';
 
 export function createApp() {
+
   const app = express();
 
   // ── Security headers ────────────────────────────────────────────────────
@@ -87,6 +89,8 @@ export function createApp() {
   app.use('/api/waitlist', waitlistRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api/ai', aiRouter);
+  app.use('/api/docs', openapiRouter);
+
 
   // ── 404 ───────────────────────────────────────────────────────────────────
   app.use((_req: Request, res: Response) => {

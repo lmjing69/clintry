@@ -5,20 +5,11 @@ import {
   CreateAvailabilityExceptionSchema,
 } from '@clintry/shared';
 import { authenticate, requireRole } from '../auth/auth.middleware.js';
-import { ValidationError } from '../../core/errors.js';
+import { parseBody } from '../../http/validate.js';
 import * as availabilityService from './availability.service.js';
 
 export const availabilityRouter = Router();
 
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 // Helper: safely extract a named route param as string
 function param(req: Request, name: string): string {

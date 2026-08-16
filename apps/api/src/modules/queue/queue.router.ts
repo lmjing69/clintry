@@ -2,22 +2,14 @@ import { Router, type Request, type Response } from 'express';
 import { z } from 'zod';
 import { CheckInSchema } from '@clintry/shared';
 import { authenticate } from '../auth/auth.middleware.js';
-import { ValidationError, UnprocessableError } from '../../core/errors.js';
+import { UnprocessableError } from '../../core/errors.js';
+import { parseBody } from '../../http/validate.js';
 import * as queueService from './queue.service.js';
 import { addSseClient, removeSseClient } from './queue.sse.js';
 import { randomUUID } from 'crypto';
 
 export const queueRouter = Router();
 
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i: z.ZodIssue) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 // All queue actions require authentication
 queueRouter.use(authenticate);

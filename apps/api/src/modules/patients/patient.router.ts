@@ -7,20 +7,11 @@ import {
   GENDERS,
 } from '@clintry/shared';
 import { authenticate, requireRole } from '../auth/auth.middleware.js';
-import { ValidationError } from '../../core/errors.js';
+import { parseBody } from '../../http/validate.js';
 import * as patientService from './patient.service.js';
 
 export const patientRouter = Router();
 
-function parseBody<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
-  const result = schema.safeParse(body);
-  if (!result.success) {
-    throw new ValidationError(
-      result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
-    );
-  }
-  return result.data;
-}
 
 /** GET /api/patients/me — own profile */
 patientRouter.get('/me', authenticate, requireRole('PATIENT'), async (req: Request, res: Response) => {
