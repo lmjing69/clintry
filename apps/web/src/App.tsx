@@ -17,9 +17,9 @@ const MainShell: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-teal-400 gap-3">
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center text-blue-600 gap-3">
         <Loader2 className="h-8 w-8 animate-spin" />
-        <span className="font-display font-semibold text-sm tracking-wide">Initializing Clintry Client Engine...</span>
+        <span className="font-display font-bold text-sm tracking-wide text-slate-800">Initializing Clintry Clinical Engine...</span>
       </div>
     );
   }
@@ -29,10 +29,10 @@ const MainShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <Navbar onToggleAiDrawer={() => setIsAiOpen(true)} />
 
-      <main className="flex-1">
+      <main className="flex-1 bg-slate-50">
         {user.role === 'PATIENT' && <PatientPortal />}
         {user.role === 'DOCTOR' && <DoctorDashboard />}
         {user.role === 'RECEPTIONIST' && <ReceptionConsole />}
