@@ -1,0 +1,45 @@
+services:
+  postgres:
+    # btree_gist (needed by the appointment exclusion constraints) ships with
+    # the standard Postgres image — no custom build required.
+    image: postgres:16-alpine
+    container_name: clintry-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: clintry
+      POSTGRES_PASSWORD: clintry_dev_only
+      POSTGRES_DB: clintry
+      # Deterministic collation so ordering matches production.
+      POSTGRES_INITDB_ARGS: '--locale=C --encoding=UTF8'
+    ports:
+      - '5432:5432'
+    volumes:
+      - clintry_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U clintry -d clintry']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Separate database for integration tests so `db:reset` never touches dev data.
+  postgres-test:
+    image: postgres:16-alpine
+    container_name: clintry-postgres-test
+    profiles: ['test']
+    environment:
+      POSTGRES_USER: clintry
+      POSTGRES_PASSWORD: clintry_dev_only
+      POSTGRES_DB: clintry_test
+      POSTGRES_INITDB_ARGS: '--locale=C --encoding=UTF8'
+    ports:
+      - '5433:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U clintry -d clintry_test']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  clintry_pgdata:
