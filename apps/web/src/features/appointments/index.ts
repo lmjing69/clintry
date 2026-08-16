@@ -1,5 +1,6 @@
-/**
- * Appointments Feature Module
- * Contains UI components and hooks for appointment booking, rescheduling, and cancellation.
- */
-export {};
+export { DoctorSearchFilters } from './DoctorSearchFilters.js';
+export { DoctorCard } from './DoctorCard.js';
+export type { DoctorProfile, DoctorSlot } from './DoctorCard.js';
+export { BookingModal } from './BookingModal.js';
+export { LiveQueueWidget } from './LiveQueueWidget.js';
+export { WaitlistModal } from './WaitlistModal.js';
