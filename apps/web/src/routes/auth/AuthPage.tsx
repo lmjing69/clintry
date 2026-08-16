@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useAuth } from '../lib/auth-context.js';
+import { useAuth } from '../../lib/auth-context.js';
+
 import { Activity, ShieldCheck, Lock, Mail, User, KeyRound, Loader2, Sparkles, CheckSquare } from 'lucide-react';
 
 export const AuthPage: React.FC = () => {

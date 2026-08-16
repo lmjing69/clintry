@@ -1,23 +1,15 @@
 import React, { useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from './lib/query-client.js';
 import { AuthProvider, useAuth } from './lib/auth-context.js';
 import { Navbar } from './components/Navbar.js';
 import { AiChatDrawer } from './components/AiChatDrawer.js';
-import { AuthPage } from './routes/AuthPage.js';
-import { PatientPortal } from './features/patient/PatientPortal.js';
-import { DoctorDashboard } from './features/doctor/DoctorDashboard.js';
-import { ReceptionConsole } from './features/reception/ReceptionConsole.js';
-import { AdminDashboard } from './features/admin/AdminDashboard.js';
+import { AuthPage } from './routes/auth/AuthPage.js';
+import { PatientPortal } from './routes/patient/PatientPortal.js';
+import { DoctorDashboard } from './routes/doctor/DoctorDashboard.js';
+import { ReceptionConsole } from './routes/reception/ReceptionConsole.js';
+import { AdminDashboard } from './routes/admin/AdminDashboard.js';
 import { Loader2 } from 'lucide-react';
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: 1,
-    },
-  },
-});
 
 const MainShell: React.FC = () => {
   const { user, isLoading } = useAuth();
