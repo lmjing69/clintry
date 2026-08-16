@@ -107,20 +107,20 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({ isOpen, onClose, onB
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-md h-full glass-panel border-l border-white/10 flex flex-col shadow-2xl animate-in slide-in-from-right duration-300">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="w-full max-w-md h-full bg-white border-l border-slate-200 flex flex-col shadow-2xl animate-in slide-in-from-right duration-250">
         {/* Header */}
-        <div className="p-4 border-b border-white/10 flex items-center justify-between bg-slate-900/60">
+        <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-teal-500/20 border border-teal-500/30 text-teal-300">
+            <div className="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-600">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-sm text-slate-100">Clintry AI Assistant</h3>
-              <p className="text-xs text-teal-400 font-medium">Tool-Use Scheduling Engine</p>
+              <h3 className="font-display font-bold text-sm text-slate-900">Clintry AI Assistant</h3>
+              <p className="text-[11px] text-blue-600 font-bold">Tool-Use Scheduling Engine</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
+          <button onClick={onClose} className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -133,23 +133,23 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({ isOpen, onClose, onB
               className={`flex gap-3 text-xs leading-relaxed ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {m.role === 'assistant' && (
-                <div className="h-7 w-7 rounded-lg bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-300 shrink-0">
+                <div className="h-7 w-7 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
                   <Bot className="h-4 w-4" />
                 </div>
               )}
 
-              <div className={`max-w-[80%] space-y-2`}>
+              <div className={`max-w-[82%] space-y-2`}>
                 <div
-                  className={`p-3 rounded-2xl ${
+                  className={`p-3.5 rounded-2xl ${
                     m.role === 'user'
-                      ? 'bg-gradient-to-r from-teal-600 to-indigo-600 text-white rounded-tr-none'
+                      ? 'bg-slate-900 text-white rounded-tr-none shadow-2xs font-medium'
                       : m.toolCalls?.includes('clinical_refusal_guardrail')
-                      ? 'bg-rose-950/40 border border-rose-500/30 text-rose-200 rounded-tl-none'
-                      : 'bg-slate-900/80 border border-white/10 text-slate-200 rounded-tl-none'
+                      ? 'bg-rose-50 border border-rose-200 text-rose-800 rounded-tl-none font-medium'
+                      : 'bg-slate-50 border border-slate-200 text-slate-800 rounded-tl-none font-medium'
                   }`}
                 >
                   {m.toolCalls?.includes('clinical_refusal_guardrail') && (
-                    <div className="flex items-center gap-1.5 text-rose-400 font-semibold mb-1">
+                    <div className="flex items-center gap-1.5 text-rose-700 font-bold mb-1">
                       <ShieldAlert className="h-4 w-4" />
                       <span>Clinical Refusal Guardrail</span>
                     </div>
@@ -159,27 +159,27 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({ isOpen, onClose, onB
 
                 {/* Proposal Action Card */}
                 {m.proposal && (
-                  <div className="p-3.5 rounded-2xl glass-card border border-teal-500/40 bg-teal-950/20 space-y-2">
-                    <div className="flex items-center gap-2 text-teal-300 font-semibold text-xs">
+                  <div className="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2">
+                    <div className="flex items-center gap-2 text-blue-700 font-bold text-xs">
                       <Calendar className="h-4 w-4" />
                       <span>Proposed Slot Confirmation</span>
                     </div>
-                    <div className="text-slate-300 space-y-0.5 text-xs">
-                      <p><strong className="text-slate-100">Doctor:</strong> Dr. {m.proposal.doctorName}</p>
-                      <p><strong className="text-slate-100">Department:</strong> {m.proposal.departmentName}</p>
-                      <p><strong className="text-slate-100">Date/Time:</strong> {new Date(m.proposal.startsAt).toLocaleString()}</p>
+                    <div className="text-slate-700 space-y-0.5 text-xs font-medium">
+                      <p><strong className="text-slate-900">Doctor:</strong> Dr. {m.proposal.doctorName}</p>
+                      <p><strong className="text-slate-900">Department:</strong> {m.proposal.departmentName}</p>
+                      <p><strong className="text-slate-900">Date/Time:</strong> {new Date(m.proposal.startsAt).toLocaleString()}</p>
                     </div>
 
                     <button
                       onClick={() => handleConfirmProposal(m.proposal)}
                       disabled={bookingLoading}
-                      className="w-full py-2 px-3 rounded-xl btn-primary text-xs flex items-center justify-center gap-2 mt-2"
+                      className="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 mt-2 shadow-2xs"
                     >
                       {bookingLoading ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
                         <>
-                          <CheckCircle2 className="h-4 w-4" />
+                          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                           <span>Confirm & Book (Source: AI)</span>
                         </>
                       )}
@@ -189,7 +189,7 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({ isOpen, onClose, onB
               </div>
 
               {m.role === 'user' && (
-                <div className="h-7 w-7 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
+                <div className="h-7 w-7 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 font-bold">
                   <User className="h-4 w-4" />
                 </div>
               )}
@@ -197,7 +197,7 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({ isOpen, onClose, onB
           ))}
 
           {isLoading && (
-            <div className="flex items-center gap-2 text-xs text-teal-400">
+            <div className="flex items-center gap-2 text-xs text-blue-600 font-bold">
               <Loader2 className="h-4 w-4 animate-spin" />
               <span>AI is thinking & searching API tools...</span>
             </div>
@@ -205,18 +205,18 @@ export const AiChatDrawer: React.FC<AiChatDrawerProps> = ({ isOpen, onClose, onB
         </div>
 
         {/* Input Bar */}
-        <form onSubmit={handleSend} className="p-3 border-t border-white/10 bg-slate-900/80 flex items-center gap-2">
+        <form onSubmit={handleSend} className="p-3 border-t border-slate-100 bg-white flex items-center gap-2">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask AI to find doctors, slots, or book..."
-            className="flex-1 px-3.5 py-2.5 rounded-xl glass-input text-xs"
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 text-xs font-medium"
           />
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
-            className="p-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold transition disabled:opacity-50"
+            className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition disabled:opacity-50 shadow-2xs"
           >
             <Send className="h-4 w-4" />
           </button>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, Calendar, Clock, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { X, Sparkles, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import type { DoctorProfile } from './DoctorCard.js';
 
 interface WaitlistModalProps {
@@ -60,26 +60,26 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-800/80 flex items-center justify-between bg-slate-950/50">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400">
+            <div className="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-600">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-100 font-display">
+              <h3 className="text-base font-bold text-slate-900 font-display">
                 {isSuccess ? 'Waitlist Joined!' : 'Join Slot Waitlist'}
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 {isSuccess ? 'We will notify you on slot availability' : doctor.user.name}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-xl transition-all"
+            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all"
           >
             <X className="h-5 w-5" />
           </button>
@@ -89,18 +89,18 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
         <div className="p-5 space-y-4">
           {isSuccess ? (
             <div className="text-center py-4 space-y-3">
-              <div className="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-full flex items-center justify-center mx-auto shadow-xs">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <p className="text-sm font-semibold text-slate-200">
+              <p className="text-sm font-bold text-slate-900">
                 You are on the waitlist for {doctor.user.name}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 If an appointment is cancelled for {desiredDate}, you will automatically receive an instant notification to claim the open slot.
               </p>
               <button
                 onClick={onClose}
-                className="mt-3 w-full py-2.5 bg-teal-500 text-slate-950 rounded-xl text-xs font-bold transition-all shadow-md"
+                className="mt-3 w-full py-2.5 bg-slate-900 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
               >
                 Close
               </button>
@@ -108,20 +108,20 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-300 text-xs flex items-center gap-2">
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-center gap-2 font-medium">
                   <AlertCircle className="h-4 w-4 flex-shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
-              <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs space-y-1">
-                <span className="text-slate-400">Doctor:</span>
-                <p className="font-bold text-slate-100">{doctor.user.name}</p>
-                <p className="text-teal-400">{departmentName}</p>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1">
+                <span className="text-slate-500 font-medium">Doctor:</span>
+                <p className="font-bold text-slate-900">{doctor.user.name}</p>
+                <p className="text-blue-600 font-semibold">{departmentName}</p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
                   Target Date Needed
                 </label>
                 <input
@@ -129,7 +129,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
                   value={desiredDate}
                   min={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setDesiredDate(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-teal-500/50"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 font-semibold focus:bg-white focus:outline-none focus:border-blue-600"
                   required
                 />
               </div>
@@ -138,14 +138,14 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 py-2.5 bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded-xl text-xs font-semibold"
+                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 rounded-xl text-xs font-bold shadow-lg shadow-teal-500/20 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-xs flex items-center justify-center gap-1.5"
                 >
                   {isSubmitting ? (
                     <>

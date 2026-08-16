@@ -5,11 +5,8 @@ import {
   Activity,
   Bell,
   LogOut,
-  User as UserIcon,
   Sparkles,
-  ShieldAlert,
   Calendar,
-  CheckCircle,
   X,
 } from 'lucide-react';
 
@@ -40,26 +37,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleAiDrawer }) => {
   const getRoleBadge = (role?: string) => {
     switch (role) {
       case 'DOCTOR':
-        return <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">Dr. Practitioner</span>;
+        return <span className="bg-blue-50 text-blue-700 border border-blue-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">Dr. Practitioner</span>;
       case 'RECEPTIONIST':
-        return <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">Front Desk</span>;
+        return <span className="bg-amber-50 text-amber-700 border border-amber-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">Front Desk</span>;
       case 'ADMIN':
-        return <span className="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">System Admin</span>;
+        return <span className="bg-slate-100 text-slate-800 border border-slate-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">System Admin</span>;
       default:
-        return <span className="bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">Patient Profile</span>;
+        return <span className="bg-teal-50 text-teal-700 border border-teal-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">Patient Profile</span>;
     }
   };
 
   return (
-    <nav className="sticky top-0 z-40 glass-panel border-b border-white/10 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 lg:px-8 py-3.5 flex items-center justify-between shadow-xs">
       {/* Brand Logo */}
       <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-teal-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
-          <Activity className="h-6 w-6 text-white" />
+        <div className="h-9 w-9 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-sm">
+          <Activity className="h-5 w-5 text-blue-400" />
         </div>
         <div>
-          <span className="font-display font-bold text-xl tracking-tight gradient-text">CLINTRY</span>
-          <span className="text-xs text-slate-400 block -mt-1 font-medium">Healthcare Systems</span>
+          <span className="font-display font-extrabold text-xl tracking-tight text-slate-900">CLINTRY</span>
+          <span className="text-[10px] text-slate-500 block -mt-1 font-semibold uppercase tracking-wider">Clinical OS</span>
         </div>
       </div>
 
@@ -67,10 +64,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleAiDrawer }) => {
       {user && (
         <button
           onClick={onToggleAiDrawer}
-          className="hidden sm:flex items-center gap-2 bg-gradient-to-r from-teal-500/20 to-indigo-500/20 hover:from-teal-500/30 hover:to-indigo-500/30 border border-teal-500/40 text-teal-200 px-3.5 py-1.5 rounded-full text-xs font-semibold transition shadow-sm hover:shadow-teal-500/20"
+          className="hidden sm:flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 border border-slate-300/80 text-slate-700 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shadow-2xs"
         >
-          <Sparkles className="h-4 w-4 text-teal-400 animate-pulse" />
-          <span>Launch AI Assistant</span>
+          <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+          <span>AI Assistant</span>
         </button>
       )}
 
@@ -82,39 +79,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleAiDrawer }) => {
             <div className="relative">
               <button
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition"
+                className="relative p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all"
               >
                 <Bell className="h-5 w-5" />
                 {notifications.some((n) => !n.sentAt) && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-teal-400 ring-4 ring-slate-900 animate-ping" />
+                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-blue-600 ring-2 ring-white" />
                 )}
               </button>
 
               {showNotifications && (
-                <div className="absolute right-0 mt-2 w-80 glass-panel rounded-2xl p-4 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                    <span className="font-display font-semibold text-sm text-slate-200">Notifications</span>
-                    <button onClick={() => setShowNotifications(false)} className="text-slate-400 hover:text-white">
+                <div className="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-2xl p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <span className="font-display font-bold text-sm text-slate-900">Notifications</span>
+                    <button onClick={() => setShowNotifications(false)} className="text-slate-400 hover:text-slate-600">
                       <X className="h-4 w-4" />
                     </button>
                   </div>
                   <div className="mt-3 space-y-2 max-h-64 overflow-y-auto pr-1">
                     {notifications.length === 0 ? (
-                      <p className="text-xs text-slate-400 text-center py-4">No notifications yet</p>
+                      <p className="text-xs text-slate-500 text-center py-4">No new notifications</p>
                     ) : (
                       notifications.map((n) => (
                         <div
                           key={n.id}
                           onClick={() => markRead(n.id)}
                           className={`p-2.5 rounded-xl border text-xs cursor-pointer transition ${
-                            !n.sentAt ? 'bg-teal-500/10 border-teal-500/30' : 'bg-slate-900/50 border-white/5 opacity-70'
+                            !n.sentAt ? 'bg-blue-50/50 border-blue-200' : 'bg-slate-50 border-slate-100 opacity-70'
                           }`}
                         >
-                          <div className="flex items-center gap-2 font-medium text-slate-200">
-                            <Calendar className="h-3.5 w-3.5 text-teal-400" />
+                          <div className="flex items-center gap-2 font-semibold text-slate-900">
+                            <Calendar className="h-3.5 w-3.5 text-blue-600" />
                             <span>{n.template}</span>
                           </div>
-                          <p className="text-slate-400 mt-1 line-clamp-2">{JSON.stringify(n.payload)}</p>
+                          <p className="text-slate-500 mt-1 line-clamp-2">{JSON.stringify(n.payload)}</p>
                         </div>
                       ))
                     )}
@@ -124,16 +121,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleAiDrawer }) => {
             </div>
 
             {/* Role Badge & Profile */}
-            <div className="flex items-center gap-3 pl-3 border-l border-white/10">
+            <div className="flex items-center gap-3 pl-3 border-l border-slate-200">
               <div className="text-right hidden md:block">
-                <span className="font-medium text-sm text-slate-100 block">{user.name}</span>
+                <span className="font-bold text-sm text-slate-900 block leading-tight">{user.name}</span>
                 {getRoleBadge(user.role)}
               </div>
 
               <button
                 onClick={logout}
                 title="Sign Out"
-                className="p-2 rounded-xl text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition"
+                className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all"
               >
                 <LogOut className="h-5 w-5" />
               </button>
@@ -141,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleAiDrawer }) => {
           </>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400 font-medium hidden sm:inline">Guest Session</span>
+            <span className="text-xs text-slate-500 font-medium hidden sm:inline">Guest Session</span>
           </div>
         )}
       </div>

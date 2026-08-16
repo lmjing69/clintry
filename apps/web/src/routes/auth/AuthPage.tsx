@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../lib/auth-context.js';
-
-import { Activity, ShieldCheck, Lock, Mail, User, KeyRound, Loader2, Sparkles, CheckSquare } from 'lucide-react';
+import { Activity, ShieldCheck, Lock, Mail, User, KeyRound, Loader2, Sparkles } from 'lucide-react';
 
 export const AuthPage: React.FC = () => {
   const { login, verifyMfa, registerPatient, mfaToken, clearMfa } = useAuth();
@@ -68,14 +67,14 @@ export const AuthPage: React.FC = () => {
 
     try {
       await registerPatient({
-        name: name.trim(),
+        name,
         email: cleanEmail,
-        phone: cleanPhone,
+        phoneE164: cleanPhone,
         password: regPassword,
         dateOfBirth: dob,
         gender,
         consents,
-        consentNoticeVersion: 'v1.0-2026',
+        consentNoticeVersion: '2024.1',
       });
     } catch (err: any) {
       setError(err.message || 'Registration failed');
@@ -85,23 +84,22 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      {/* MFA Overlay */}
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       {mfaToken ? (
-        <div className="glass-panel max-w-md w-full p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="bg-white max-w-md w-full p-8 rounded-3xl border border-slate-200 space-y-6 shadow-xl animate-in zoom-in-95 duration-200">
           <div className="text-center space-y-2">
-            <div className="h-12 w-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 mx-auto">
+            <div className="h-12 w-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mx-auto">
               <KeyRound className="h-6 w-6" />
             </div>
-            <h2 className="font-display font-bold text-xl text-slate-100">Staff MFA Verification</h2>
-            <p className="text-xs text-slate-400">Enter 6-digit TOTP code from your authenticator app.</p>
+            <h2 className="font-display font-extrabold text-xl text-slate-900">Staff MFA Verification</h2>
+            <p className="text-xs text-slate-500">Enter 6-digit TOTP code from your authenticator app.</p>
           </div>
 
-          {error && <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs text-center">{error}</div>}
+          {error && <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs text-center font-medium">{error}</div>}
 
           <form onSubmit={handleMfaSubmit} className="space-y-4 text-xs">
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">6-Digit Code</label>
+              <label className="block font-bold text-slate-700 mb-1">6-Digit Code</label>
               <input
                 type="text"
                 required
@@ -109,58 +107,58 @@ export const AuthPage: React.FC = () => {
                 value={totp}
                 onChange={(e) => setTotp(e.target.value)}
                 placeholder="123456"
-                className="w-full text-center text-lg font-mono tracking-widest p-3 glass-input rounded-xl"
+                className="w-full text-center text-lg font-mono tracking-widest p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-600 font-bold"
               />
             </div>
 
-            <button type="submit" disabled={loading || totp.length < 6} className="w-full py-3 rounded-2xl btn-primary text-xs font-bold flex justify-center items-center gap-2">
+            <button type="submit" disabled={loading || totp.length < 6} className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex justify-center items-center gap-2 shadow-xs">
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
               <span>Verify Staff Identity</span>
             </button>
-            <button type="button" onClick={clearMfa} className="w-full py-2 text-xs text-slate-400 hover:text-white">
+            <button type="button" onClick={clearMfa} className="w-full py-2 text-xs text-slate-500 hover:text-slate-800 font-medium">
               Back to Login
             </button>
           </form>
         </div>
       ) : (
         /* Main Auth Box */
-        <div className="glass-panel max-w-md w-full p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl">
+        <div className="bg-white max-w-md w-full p-8 rounded-3xl border border-slate-200 space-y-6 shadow-xl">
           {/* Header */}
-          <div className="text-center space-y-2">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-teal-500 to-indigo-600 flex items-center justify-center text-white mx-auto shadow-lg shadow-teal-500/20">
-              <Activity className="h-6 w-6" />
+          <div className="text-center space-y-1.5">
+            <div className="h-12 w-12 rounded-2xl bg-slate-900 flex items-center justify-center text-white mx-auto shadow-sm">
+              <Activity className="h-6 w-6 text-blue-400" />
             </div>
-            <h1 className="font-display font-extrabold text-2xl tracking-tight gradient-text">CLINTRY</h1>
-            <p className="text-xs text-slate-400">Doctor Appointment & Queue Management</p>
+            <h1 className="font-display font-extrabold text-2xl tracking-tight text-slate-900">CLINTRY</h1>
+            <p className="text-xs text-slate-500 font-medium">Doctor Appointment & OPD Management System</p>
           </div>
 
           {/* Mode Tabs */}
-          <div className="grid grid-cols-2 gap-2 bg-slate-900/60 p-1 rounded-2xl border border-white/5">
+          <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
             <button
               onClick={() => setMode('login')}
-              className={`py-2 text-xs font-semibold rounded-xl transition ${
-                mode === 'login' ? 'bg-teal-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
+              className={`py-2 text-xs font-bold rounded-xl transition-all ${
+                mode === 'login' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Sign In
             </button>
             <button
               onClick={() => setMode('register')}
-              className={`py-2 text-xs font-semibold rounded-xl transition ${
-                mode === 'register' ? 'bg-teal-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
+              className={`py-2 text-xs font-bold rounded-xl transition-all ${
+                mode === 'register' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Patient Self-Register
+              Patient Register
             </button>
           </div>
 
-          {error && <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs text-center">{error}</div>}
+          {error && <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs text-center font-medium">{error}</div>}
 
           {mode === 'login' ? (
             /* Login Form */
             <form onSubmit={handleLoginSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Email or Phone Number</label>
+                <label className="block font-bold text-slate-700 mb-1">Email or Phone Number</label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                   <input
@@ -169,13 +167,13 @@ export const AuthPage: React.FC = () => {
                     value={credential}
                     onChange={(e) => setCredential(e.target.value)}
                     placeholder="email@example.com or +919876543210"
-                    className="w-full pl-9 pr-3 py-2.5 glass-input rounded-xl"
+                    className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Password</label>
+                <label className="block font-bold text-slate-700 mb-1">Password</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                   <input
@@ -184,12 +182,12 @@ export const AuthPage: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full pl-9 pr-3 py-2.5 glass-input rounded-xl"
+                    className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                   />
                 </div>
               </div>
 
-              <button type="submit" disabled={loading} className="w-full py-3 rounded-2xl btn-primary text-xs font-bold flex items-center justify-center gap-2 mt-4">
+              <button type="submit" disabled={loading} className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 mt-4 shadow-xs">
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
                 <span>Sign In to Account</span>
               </button>
@@ -198,42 +196,42 @@ export const AuthPage: React.FC = () => {
             /* Patient Self-Register Form */
             <form onSubmit={handleRegisterSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Full Name *</label>
+                <label className="block font-bold text-slate-700 mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Full Name"
-                  className="w-full p-2.5 glass-input rounded-xl"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block font-semibold text-slate-300 mb-1">Email</label>
+                  <label className="block font-bold text-slate-700 mb-1">Email</label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="email@domain.com"
-                    className="w-full p-2.5 glass-input rounded-xl"
+                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-300 mb-1">Phone</label>
+                  <label className="block font-bold text-slate-700 mb-1">Phone</label>
                   <input
                     type="text"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+919876543210"
-                    className="w-full p-2.5 glass-input rounded-xl"
+                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-300 mb-1">Password * (Min 10 chars, 1 Upper, 1 Number)</label>
+                <label className="block font-bold text-slate-700 mb-1">Password * (Min 10 chars, 1 Upper, 1 Number)</label>
                 <input
                   type="password"
                   required
@@ -241,27 +239,27 @@ export const AuthPage: React.FC = () => {
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full p-2.5 glass-input rounded-xl"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block font-semibold text-slate-300 mb-1">Date of Birth *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Date of Birth *</label>
                   <input
                     type="date"
                     required
                     value={dob}
                     onChange={(e) => setDob(e.target.value)}
-                    className="w-full p-2.5 glass-input rounded-xl"
+                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-300 mb-1">Gender *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Gender *</label>
                   <select
                     value={gender}
                     onChange={(e: any) => setGender(e.target.value)}
-                    className="w-full p-2.5 glass-input rounded-xl"
+                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 font-medium"
                   >
                     <option value="MALE">Male</option>
                     <option value="FEMALE">Female</option>
@@ -270,13 +268,13 @@ export const AuthPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5 space-y-1.5 text-slate-400 text-[11px]">
-                <span className="font-semibold text-slate-200 block">DPDP Act 2023 Consent Notice</span>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-slate-600 text-[11px]">
+                <span className="font-bold text-slate-900 block">DPDP Act 2023 Consent Notice</span>
                 <p>I consent to Clintry processing my demographic and appointment data for healthcare scheduling purposes.</p>
               </div>
 
-              <button type="submit" disabled={loading} className="w-full py-3 rounded-2xl btn-primary text-xs font-bold flex items-center justify-center gap-2 mt-2">
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+              <button type="submit" disabled={loading} className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 mt-2 shadow-xs">
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 text-blue-400" />}
                 <span>Create Patient Profile</span>
               </button>
             </form>

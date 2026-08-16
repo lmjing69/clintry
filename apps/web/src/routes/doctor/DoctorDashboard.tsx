@@ -142,25 +142,27 @@ export const DoctorDashboard: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 glass-panel p-6 rounded-3xl border border-white/10">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white border border-slate-200 p-6 rounded-2xl shadow-xs">
         <div>
-          <span className="text-xs font-bold tracking-wider text-teal-400 uppercase">Doctor Practitioner Console</span>
-          <h2 className="font-display text-2xl font-bold text-slate-100">Welcome, Dr. {user?.name}</h2>
-          <p className="text-xs text-slate-400">Live consultation queue and digital prescription recorder.</p>
+          <span className="text-[11px] font-bold tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md uppercase">
+            Doctor Practitioner Console
+          </span>
+          <h2 className="font-display text-2xl font-bold text-slate-900 mt-2">Welcome, Dr. {user?.name}</h2>
+          <p className="text-xs text-slate-500 font-medium">Live OPD consultation queue and digital prescription recorder.</p>
         </div>
 
         <button
           onClick={handleCallNext}
           disabled={loading}
-          className="py-3 px-6 rounded-2xl btn-primary text-xs font-bold flex items-center gap-2 shadow-xl shadow-teal-500/20"
+          className="py-3 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 shadow-xs transition-all disabled:opacity-50"
         >
           {loading ? (
             <Loader2 className="h-5 w-5 animate-spin" />
           ) : (
             <>
-              <PhoneCall className="h-5 w-5 animate-pulse" />
+              <PhoneCall className="h-4 w-4 text-blue-400" />
               <span>Call Next Patient</span>
             </>
           )}
@@ -168,19 +170,19 @@ export const DoctorDashboard: React.FC = () => {
       </div>
 
       {/* Queue List Table */}
-      <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="font-display font-bold text-base text-slate-100 flex items-center gap-2">
-            <Users className="h-5 w-5 text-teal-400" />
+      <div className="bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <h3 className="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+            <Users className="h-5 w-5 text-blue-600" />
             <span>Today's Patient Queue ({queue.length})</span>
           </h3>
-          <span className="text-xs text-slate-400">Auto-refreshing every 5s</span>
+          <span className="text-xs text-slate-400 font-medium">Auto-refreshing every 5s</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-white/10 text-slate-400 font-semibold uppercase tracking-wider">
+              <tr className="border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider bg-slate-50">
                 <th className="py-3 px-4">Pos</th>
                 <th className="py-3 px-4">Patient Name</th>
                 <th className="py-3 px-4">MRN</th>
@@ -192,27 +194,27 @@ export const DoctorDashboard: React.FC = () => {
             <tbody>
               {queue.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-500">
+                  <td colSpan={6} className="py-8 text-center text-slate-400 font-medium">
                     No patients currently checked in for today's queue.
                   </td>
                 </tr>
               ) : (
                 queue.map((item) => (
-                  <tr key={item.id} className="border-b border-white/5 hover:bg-white/5 transition">
-                    <td className="py-3.5 px-4 font-bold text-teal-400">#{item.position}</td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-200">
+                  <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50/80 transition-all">
+                    <td className="py-3.5 px-4 font-bold text-blue-600">#{item.position}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900">
                       {item.appointment?.patientProfile?.user?.name}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-400">{item.appointment?.patientProfile?.mrn}</td>
-                    <td className="py-3.5 px-4 text-slate-300">
+                    <td className="py-3.5 px-4 font-mono text-slate-500">{item.appointment?.patientProfile?.mrn}</td>
+                    <td className="py-3.5 px-4 text-slate-700 font-medium">
                       {new Date(item.appointment?.startsAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </td>
                     <td className="py-3.5 px-4">
                       <span
                         className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                           item.appointment?.status === 'IN_PROGRESS'
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                            : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : 'bg-amber-50 text-amber-700 border border-amber-200'
                         }`}
                       >
                         {item.appointment?.status}
@@ -225,7 +227,7 @@ export const DoctorDashboard: React.FC = () => {
                             setActiveEntry(item);
                             setShowConsultationModal(true);
                           }}
-                          className="px-3 py-1.5 rounded-xl bg-teal-500 text-slate-950 font-bold hover:bg-teal-400 transition"
+                          className="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-all shadow-2xs"
                         >
                           Record Consult
                         </button>
@@ -241,18 +243,18 @@ export const DoctorDashboard: React.FC = () => {
 
       {/* Consultation Recording Modal */}
       {showConsultationModal && activeEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
-          <div className="glass-panel max-w-3xl w-full p-6 rounded-3xl border border-white/10 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+          <div className="bg-white max-w-3xl w-full p-6 rounded-3xl border border-slate-200 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
-                <h3 className="font-display font-bold text-lg text-slate-100">
+                <h3 className="font-display font-bold text-lg text-slate-900">
                   Consultation — {activeEntry.appointment?.patientProfile?.user?.name}
                 </h3>
-                <p className="text-xs text-teal-400 font-medium">
+                <p className="text-xs text-blue-600 font-bold">
                   MRN: {activeEntry.appointment?.patientProfile?.mrn}
                 </p>
               </div>
-              <button onClick={() => setShowConsultationModal(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setShowConsultationModal(false)} className="text-slate-400 hover:text-slate-600">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -260,56 +262,56 @@ export const DoctorDashboard: React.FC = () => {
             {/* Clinical Notes Form */}
             <div className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-200 mb-1">Chief Complaint *</label>
+                <label className="block font-bold text-slate-700 mb-1">Chief Complaint *</label>
                 <textarea
                   value={complaint}
                   onChange={(e) => setComplaint(e.target.value)}
                   placeholder="Patient complaint details..."
-                  className="w-full h-20 p-3 glass-input rounded-xl"
+                  className="w-full h-20 p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium focus:bg-white focus:outline-none focus:border-blue-600"
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-semibold text-slate-200 mb-1">Clinical Findings</label>
+                  <label className="block font-bold text-slate-700 mb-1">Clinical Findings</label>
                   <textarea
                     value={findings}
                     onChange={(e) => setFindings(e.target.value)}
                     placeholder="Physical examination & vital signs..."
-                    className="w-full h-20 p-3 glass-input rounded-xl"
+                    className="w-full h-20 p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium focus:bg-white focus:outline-none focus:border-blue-600"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-200 mb-1">Diagnosis</label>
+                  <label className="block font-bold text-slate-700 mb-1">Diagnosis</label>
                   <textarea
                     value={diagnosis}
                     onChange={(e) => setDiagnosis(e.target.value)}
                     placeholder="Clinical diagnosis..."
-                    className="w-full h-20 p-3 glass-input rounded-xl"
+                    className="w-full h-20 p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium focus:bg-white focus:outline-none focus:border-blue-600"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-200 mb-1">Treatment Advice</label>
+                <label className="block font-bold text-slate-700 mb-1">Treatment Advice</label>
                 <textarea
                   value={advice}
                   onChange={(e) => setAdvice(e.target.value)}
                   placeholder="General medical advice, lifestyle modifications..."
-                  className="w-full h-16 p-3 glass-input rounded-xl"
+                  className="w-full h-16 p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium focus:bg-white focus:outline-none focus:border-blue-600"
                 />
               </div>
 
               {/* Digital Prescription Section */}
-              <div className="border-t border-white/10 pt-4 space-y-3">
+              <div className="border-t border-slate-100 pt-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                    <FileText className="h-4 w-4 text-teal-400" />
+                  <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                    <FileText className="h-4 w-4 text-blue-600" />
                     <span>Digital Prescription Builder</span>
                   </span>
                   <button
                     onClick={handleAddRxRow}
-                    className="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 text-xs font-semibold flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 text-xs font-bold flex items-center gap-1"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Drug</span>
@@ -317,27 +319,27 @@ export const DoctorDashboard: React.FC = () => {
                 </div>
 
                 {rxItems.map((item, idx) => (
-                  <div key={idx} className="p-3 rounded-2xl bg-slate-900/60 border border-white/5 grid grid-cols-1 md:grid-cols-5 gap-2 items-center">
+                  <div key={idx} className="p-3 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-5 gap-2 items-center">
                     <input
                       type="text"
                       placeholder="Drug Name (e.g. Paracetamol)"
                       value={item.drugName}
                       onChange={(e) => handleRxChange(idx, 'drugName', e.target.value)}
-                      className="p-2 glass-input rounded-lg text-xs md:col-span-2"
+                      className="p-2 bg-white border border-slate-200 rounded-lg text-xs md:col-span-2 font-medium"
                     />
                     <input
                       type="text"
                       placeholder="Dose (e.g. 1 tab)"
                       value={item.doseInstructions}
                       onChange={(e) => handleRxChange(idx, 'doseInstructions', e.target.value)}
-                      className="p-2 glass-input rounded-lg text-xs"
+                      className="p-2 bg-white border border-slate-200 rounded-lg text-xs font-medium"
                     />
                     <input
                       type="text"
                       placeholder="Freq (e.g. TDS)"
                       value={item.frequency}
                       onChange={(e) => handleRxChange(idx, 'frequency', e.target.value)}
-                      className="p-2 glass-input rounded-lg text-xs"
+                      className="p-2 bg-white border border-slate-200 rounded-lg text-xs font-medium"
                     />
                     <div className="flex items-center gap-1">
                       <input
@@ -345,11 +347,11 @@ export const DoctorDashboard: React.FC = () => {
                         placeholder="Days"
                         value={item.durationDays}
                         onChange={(e) => handleRxChange(idx, 'durationDays', Number(e.target.value))}
-                        className="w-16 p-2 glass-input rounded-lg text-xs"
+                        className="w-16 p-2 bg-white border border-slate-200 rounded-lg text-xs font-medium"
                       />
                       <button
                         onClick={() => handleRemoveRxRow(idx)}
-                        className="p-2 text-rose-400 hover:text-rose-300"
+                        className="p-2 text-rose-500 hover:text-rose-700"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -365,10 +367,10 @@ export const DoctorDashboard: React.FC = () => {
                   id="signNow"
                   checked={signNow}
                   onChange={(e) => setSignNow(e.target.checked)}
-                  className="rounded border-white/20 bg-slate-900 text-teal-500 focus:ring-teal-500"
+                  className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                 />
-                <label htmlFor="signNow" className="text-xs text-slate-300 font-medium cursor-pointer flex items-center gap-1">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                <label htmlFor="signNow" className="text-xs text-slate-700 font-bold cursor-pointer flex items-center gap-1">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
                   <span>Digitally Sign & Lock Record Immediately</span>
                 </label>
               </div>
@@ -377,7 +379,7 @@ export const DoctorDashboard: React.FC = () => {
             <button
               onClick={handleSubmitConsultation}
               disabled={loading}
-              className="w-full py-3 rounded-2xl btn-primary text-xs font-bold flex items-center justify-center gap-2 mt-4"
+              className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 mt-4 shadow-xs"
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <CheckCircle2 className="h-5 w-5" />}
               <span>Save & Complete Consultation</span>
@@ -388,3 +390,4 @@ export const DoctorDashboard: React.FC = () => {
     </div>
   );
 };
+

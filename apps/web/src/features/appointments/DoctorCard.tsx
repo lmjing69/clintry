@@ -8,9 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   Sparkles,
-  UserCheck,
   AlertCircle,
-  Video,
   Award,
 } from 'lucide-react';
 
@@ -98,14 +96,14 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
   const fee = doctor.consultationFee ? `₹${Number(doctor.consultationFee)}` : '₹500';
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-5 md:p-6 transition-all shadow-xl hover:shadow-2xl hover:shadow-teal-900/10 mb-6 backdrop-blur-xl">
+    <div className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 md:p-6 transition-all shadow-xs hover:shadow-md mb-5">
       {/* Main Doctor Info Row */}
       <div className="flex flex-col md:flex-row gap-5 items-start justify-between">
         {/* Left Avatar & Info */}
         <div className="flex gap-4 items-start">
-          {/* Avatar with Gradient Badge */}
+          {/* Avatar */}
           <div className="relative flex-shrink-0">
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-teal-500/20 via-emerald-500/10 to-slate-900 border border-teal-500/30 flex items-center justify-center text-teal-300 font-display font-bold text-xl md:text-2xl shadow-inner">
+            <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 font-display font-bold text-lg md:text-xl shadow-xs">
               {doctor.user.name
                 .split(' ')
                 .map((n) => n[0])
@@ -113,53 +111,53 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
                 .slice(0, 2)
                 .toUpperCase()}
             </div>
-            <div className="absolute -bottom-1 -right-1 bg-teal-500 text-slate-950 p-1 rounded-full shadow-md" title="Verified Doctor Profile">
-              <ShieldCheck className="h-3.5 w-3.5 font-bold" />
+            <div className="absolute -bottom-1 -right-1 bg-blue-600 text-white p-1 rounded-full shadow-xs" title="Verified Doctor Profile">
+              <ShieldCheck className="h-3 w-3" />
             </div>
           </div>
 
           {/* Details */}
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg md:text-xl font-bold font-display text-slate-100">
+              <h3 className="text-lg font-bold font-display text-slate-900">
                 {doctor.user.name}
               </h3>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2.5 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 px-2 py-0.5 rounded-full">
                 <CheckCircle2 className="h-3 w-3" />
                 Verified
               </span>
             </div>
 
-            <p className="text-sm font-medium text-teal-400 mt-0.5">
+            <p className="text-xs font-semibold text-blue-600 mt-0.5">
               {departmentName} {doctor.qualifications ? `• ${doctor.qualifications}` : ''}
             </p>
 
-            <div className="flex items-center gap-4 text-xs text-slate-400 mt-2 flex-wrap">
+            <div className="flex items-center gap-4 text-xs text-slate-500 mt-2 flex-wrap font-medium">
               <span className="flex items-center gap-1">
-                <Award className="h-3.5 w-3.5 text-slate-500" />
+                <Award className="h-3.5 w-3.5 text-slate-400" />
                 Reg No: {doctor.registrationNumber}
               </span>
-              <span className="flex items-center gap-1 text-slate-300 font-medium">
-                <MapPin className="h-3.5 w-3.5 text-slate-500" />
+              <span className="flex items-center gap-1 text-slate-600">
+                <MapPin className="h-3.5 w-3.5 text-slate-400" />
                 Clintry Main OPD Clinic
               </span>
             </div>
 
-            {/* Fees and Rating */}
+            {/* Fees and Availability Status */}
             <div className="flex items-center gap-3 mt-3">
-              <span className="bg-slate-950/80 border border-slate-800 text-slate-200 text-xs font-semibold px-3 py-1 rounded-lg flex items-center gap-1.5">
-                <span className="text-slate-400 font-normal">Fee:</span>
-                <span className="text-emerald-400 font-bold text-sm">{fee}</span>
+              <span className="bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold px-3 py-1 rounded-lg flex items-center gap-1.5">
+                <span className="text-slate-500 font-normal">Fee:</span>
+                <span className="text-slate-900 font-bold text-sm">{fee}</span>
               </span>
 
               {availableCount > 0 ? (
-                <span className="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   Available Today ({availableCount} slots)
                 </span>
               ) : (
-                <span className="text-xs font-medium text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg flex items-center gap-1">
-                  <AlertCircle className="h-3 w-3" />
+                <span className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                  <AlertCircle className="h-3.5 w-3.5" />
                   Fully Booked Today
                 </span>
               )}
@@ -168,10 +166,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
         </div>
 
         {/* Right CTA Action Buttons */}
-        <div className="w-full md:w-auto flex flex-col sm:flex-row md:flex-col gap-2.5 mt-2 md:mt-0">
+        <div className="w-full md:w-auto flex flex-col sm:flex-row md:flex-col gap-2 mt-2 md:mt-0">
           <button
             onClick={() => setIsSlotPickerOpen(!isSlotPickerOpen)}
-            className="w-full sm:w-auto px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30 transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-all flex items-center justify-center gap-2"
           >
             <Calendar className="h-4 w-4" />
             <span>Book Clinic Visit</span>
@@ -181,26 +179,26 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
           {availableCount === 0 && onOpenWaitlist && (
             <button
               onClick={() => onOpenWaitlist(doctor)}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl font-medium text-xs bg-slate-950 border border-teal-500/30 hover:border-teal-500/60 text-teal-300 transition-all flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl font-semibold text-xs bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 transition-all flex items-center justify-center gap-1.5"
             >
-              <Sparkles className="h-3.5 w-3.5 text-teal-400" />
+              <Sparkles className="h-3.5 w-3.5 text-blue-600" />
               <span>Join Slot Waitlist</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Embedded Practo-Style Slot Picker Drawer */}
+      {/* Embedded Slot Picker Drawer */}
       {isSlotPickerOpen && (
-        <div className="mt-5 pt-5 border-t border-slate-800/80 animate-fadeIn">
+        <div className="mt-5 pt-5 border-t border-slate-100">
           {/* Day Tabs */}
           <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1">
             <button
               onClick={() => setActiveTab('today')}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'today'
-                  ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-500/20'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100'
               }`}
             >
               Today, {formatDateLabel(today)}
@@ -208,10 +206,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
 
             <button
               onClick={() => setActiveTab('tomorrow')}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'tomorrow'
-                  ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-500/20'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100'
               }`}
             >
               Tomorrow, {formatDateLabel(tomorrow)}
@@ -219,10 +217,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
 
             <button
               onClick={() => setActiveTab('date3')}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'date3'
-                  ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-500/20'
-                  : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100'
               }`}
             >
               {formatDateLabel(day3)}
@@ -231,24 +229,24 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
 
           {/* Loading Indicator */}
           {isLoadingSlots ? (
-            <div className="py-8 text-center text-slate-400 flex flex-col items-center gap-2">
-              <div className="h-6 w-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+            <div className="py-8 text-center text-slate-500 flex flex-col items-center gap-2">
+              <div className="h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
               <span className="text-xs font-medium">Fetching available 15-min slots...</span>
             </div>
           ) : slots.length === 0 ? (
-            <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-6 text-center">
-              <AlertCircle className="h-8 w-8 text-amber-400 mx-auto mb-2" />
-              <p className="text-sm font-semibold text-slate-200">No slots available for this day</p>
-              <p className="text-xs text-slate-400 mt-1">
-                The doctor has no active schedule or is on leave for the selected date.
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center">
+              <AlertCircle className="h-6 w-6 text-amber-500 mx-auto mb-1.5" />
+              <p className="text-xs font-bold text-slate-800">No slots available for this day</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                The doctor has no active schedule for the selected date.
               </p>
               {onOpenWaitlist && (
                 <button
                   onClick={() => onOpenWaitlist(doctor)}
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold bg-teal-500/10 border border-teal-500/30 hover:bg-teal-500/20 text-teal-300 px-3 py-1.5 rounded-lg transition-all"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 px-3 py-1.5 rounded-lg shadow-2xs"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Get notified if a slot opens up
+                  <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+                  Notify me on slot availability
                 </button>
               )}
             </div>
@@ -257,7 +255,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
               {/* Morning Slots */}
               {morningSlots.length > 0 && (
                 <div>
-                  <div className="text-xs font-semibold text-slate-400 mb-2 flex items-center gap-1.5 uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-slate-400 mb-2 uppercase tracking-wider flex items-center gap-1">
                     <span>🌅</span> Morning ({morningSlots.length} slots)
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
@@ -266,10 +264,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
                         key={idx}
                         disabled={!slot.isAvailable}
                         onClick={() => onSlotSelect(doctor, slot)}
-                        className={`py-2 px-1 rounded-xl text-xs font-semibold transition-all text-center border ${
+                        className={`py-2 px-1 rounded-xl text-xs font-bold transition-all text-center border ${
                           slot.isAvailable
-                            ? 'bg-slate-950 border-teal-500/40 text-teal-300 hover:bg-teal-500 hover:text-slate-950 hover:border-teal-500 hover:scale-[1.03] shadow-sm hover:shadow-teal-500/30'
-                            : 'bg-slate-950/40 border-slate-800 text-slate-600 cursor-not-allowed line-through'
+                            ? 'bg-blue-50/50 border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 shadow-2xs'
+                            : 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed line-through'
                         }`}
                       >
                         {new Date(slot.startsAt).toLocaleTimeString([], {
@@ -285,7 +283,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
               {/* Afternoon Slots */}
               {afternoonSlots.length > 0 && (
                 <div>
-                  <div className="text-xs font-semibold text-slate-400 mb-2 flex items-center gap-1.5 uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-slate-400 mb-2 uppercase tracking-wider flex items-center gap-1">
                     <span>☀️</span> Afternoon ({afternoonSlots.length} slots)
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
@@ -294,10 +292,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
                         key={idx}
                         disabled={!slot.isAvailable}
                         onClick={() => onSlotSelect(doctor, slot)}
-                        className={`py-2 px-1 rounded-xl text-xs font-semibold transition-all text-center border ${
+                        className={`py-2 px-1 rounded-xl text-xs font-bold transition-all text-center border ${
                           slot.isAvailable
-                            ? 'bg-slate-950 border-teal-500/40 text-teal-300 hover:bg-teal-500 hover:text-slate-950 hover:border-teal-500 hover:scale-[1.03] shadow-sm hover:shadow-teal-500/30'
-                            : 'bg-slate-950/40 border-slate-800 text-slate-600 cursor-not-allowed line-through'
+                            ? 'bg-blue-50/50 border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 shadow-2xs'
+                            : 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed line-through'
                         }`}
                       >
                         {new Date(slot.startsAt).toLocaleTimeString([], {
@@ -313,7 +311,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
               {/* Evening Slots */}
               {eveningSlots.length > 0 && (
                 <div>
-                  <div className="text-xs font-semibold text-slate-400 mb-2 flex items-center gap-1.5 uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-slate-400 mb-2 uppercase tracking-wider flex items-center gap-1">
                     <span>🌆</span> Evening ({eveningSlots.length} slots)
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
@@ -322,10 +320,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
                         key={idx}
                         disabled={!slot.isAvailable}
                         onClick={() => onSlotSelect(doctor, slot)}
-                        className={`py-2 px-1 rounded-xl text-xs font-semibold transition-all text-center border ${
+                        className={`py-2 px-1 rounded-xl text-xs font-bold transition-all text-center border ${
                           slot.isAvailable
-                            ? 'bg-slate-950 border-teal-500/40 text-teal-300 hover:bg-teal-500 hover:text-slate-950 hover:border-teal-500 hover:scale-[1.03] shadow-sm hover:shadow-teal-500/30'
-                            : 'bg-slate-950/40 border-slate-800 text-slate-600 cursor-not-allowed line-through'
+                            ? 'bg-blue-50/50 border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 shadow-2xs'
+                            : 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed line-through'
                         }`}
                       >
                         {new Date(slot.startsAt).toLocaleTimeString([], {
